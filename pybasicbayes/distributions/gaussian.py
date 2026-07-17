@@ -27,6 +27,10 @@ from pybasicbayes.util.stats import sample_niw, invwishart_entropy, \
 weps = 1e-12
 
 
+def inner1d(a, b):
+    return np.einsum('...i,...i->...', a, b)
+
+
 class _GaussianBase(object):
     @property
     def params(self):
