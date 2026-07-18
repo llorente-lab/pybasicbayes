@@ -1448,7 +1448,7 @@ class ScalarGaussianNonconjNIG(_ScalarGaussianBase, MeanField, MeanFieldSVI):
         else:
             return sum(
                 self._get_weighted_statistics(d,w) for d,w in zip(data,weights))
-        return np.array([neff,y,ysq])
+        return np.array([neff,y,ysq], dtype=object)
 
 
 class ScalarGaussianFixedvar(_ScalarGaussianBase, GibbsSampling):
