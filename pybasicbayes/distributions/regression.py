@@ -273,7 +273,7 @@ class Regression(GibbsSampling, MeanField, MaxLikelihood):
     ### Gibbs sampling
 
     def resample(self,data=[],stats=None):
-        stats = self._get_statistics(data) if stats is None else stats
+        stats = self._get_statistics(data) if stats is None else self._stats_ensure_array(stats)
         self.A, self.sigma = sample_mniw(
             *self._natural_to_standard(self.natural_hypparam + stats))
         self._initialize_mean_field()
